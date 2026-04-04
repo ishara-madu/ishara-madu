@@ -17,7 +17,6 @@
 - 💻 **Full-Stack Developer** from Sri Lanka — React, Node.js, TypeScript, Kotlin, Java, the works.
 - 🌌 Absolute **SpaceX nerd** — rockets, Mars, Starship, you name it. Space is my jam.
 - 🧪 Currently deep-diving into **TSX**, **Kotlin + Jetpack Compose**, **React Native** + Expo, and everything in between.
-- 🔥 Pinned projects: PirithApp (React Native + Firebase), 4GLTEOnlyApp (Kotlin network beast), StudioManagementSystemDesktop (Java + MySQL), QuizApp, NotesApp, CakeGirlWebApp.
 - 🎯 Always learning, always shipping. Beer in one hand, keyboard in the other. 🍻💻
 
 ---
