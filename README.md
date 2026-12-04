@@ -18,7 +18,7 @@
 <div align="center">
   <img src="https://img.shields.io/badge/%F0%9F%8C%B8%20LOUNGE-OPEN%2024%2F7-F472B6?style=for-the-badge" alt="Lounge Open" />
   <!-- STATS:START -->
-  <img src="https://img.shields.io/badge/SIGNALS%20LOGGED-1-06B6D4?style=for-the-badge" alt="Signals Logged" />
+  <img src="https://img.shields.io/badge/SIGNALS%20LOGGED-2-06B6D4?style=for-the-badge" alt="Signals Logged" />
   <!-- STATS:END -->
   <img src="https://komarev.com/ghpvc/?username=ishara-madu&label=VISITORS&color=8B5CF6&style=for-the-badge" alt="Visitors" />
 </div>
@@ -69,7 +69,7 @@
 <!-- ============================================================ -->
 <!-- BOARD:START -->
 <div align="center">
-  <img src="https://raw.githubusercontent.com/ishara-madu/ishara-madu/main/assets/live-board.svg?v=1796354892153" width="100%" alt="Guestbook Live Message Board" />
+  <img src="https://raw.githubusercontent.com/ishara-madu/ishara-madu/main/assets/live-board.svg?v=1796354980647" width="100%" alt="Guestbook Live Message Board" />
 </div>
 <!-- BOARD:END -->
 
