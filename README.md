@@ -33,7 +33,7 @@
     <td width="195" align="center" valign="middle">
       <img src="./assets/anime-host.png" width="175" alt="Ishara Madu" />
       <br/>
-      <sub><b>「 ISHARA MADU 」</b></sub>
+      <sub><b>「 Jimmi 」</b></sub>
       <br/>
       <sub><code>🎧 @ishara-madu</code></sub>
     </td>
@@ -88,7 +88,7 @@
 <br/>
 
 <div align="center">
-  <a href="YOUR_BUY_ME_A_BEER_LINK" target="_blank">
+  <a href="https://buymeacoffee.com/ishara.madu" target="_blank">
     <img src="./assets/buy-me-beer.png" height="42" alt="Buy Me a Beer" />
   </a>
   <br/><br/>
