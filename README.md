@@ -71,7 +71,7 @@
 
 <!-- BOARD:START -->
 <div align="center">
-  <img src="https://raw.githubusercontent.com/ishara-madu/ishara-madu/main/assets/live-board.svg?v=1796354532001" width="100%" alt="Midnight Lounge Live Message Board" />
+  <img src="https://raw.githubusercontent.com/ishara-madu/ishara-madu/main/assets/live-board.svg?v=1796354892153" width="100%" alt="Guestbook Live Message Board" />
 </div>
 <!-- BOARD:END -->
 
