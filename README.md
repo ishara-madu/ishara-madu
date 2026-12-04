@@ -69,21 +69,11 @@
 <!-- ============================================================ -->
 ### 📜 「 Midnight Lounge — Live Message Board 」
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">👤 Traveler</th>
-      <th align="left">🏷️ Tag</th>
-      <th align="left">💬 Message</th>
-      <th align="right">🕒 Time</th>
-    </tr>
-  </thead>
-  <tbody>
-<!-- MESSAGES:START -->
-    <tr><td><a href="https://github.com/ishara-madu"><img src="https://github.com/ishara-madu.png?size=40" width="26" height="26" align="absmiddle" /> <b>@ishara-madu</b></a></td><td><code>🌸 HOST</code></td><td>Lounge doors are open! Click any button above to leave your mark on the board.</td><td align="right"><sub>INIT</sub></td></tr>
-<!-- MESSAGES:END -->
-  </tbody>
-</table>
+<!-- BOARD:START -->
+<div align="center">
+  <img src="./assets/live-board.svg?v=1" width="100%" alt="Midnight Lounge Live Message Board" />
+</div>
+<!-- BOARD:END -->
 
 <br/>
 
