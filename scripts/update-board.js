@@ -57,8 +57,8 @@ if (eventName === 'issues') {
   const cleanText = rawMsg.replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
   const d = new Date(createdAt);
   const pad = (n) => String(n).padStart(2, '0');
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const time = `${months[d.getUTCMonth()]} ${pad(d.getUTCDate())} • ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`;
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const time = `${months[d.getUTCMonth()]} ${pad(d.getUTCDate())} · ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`;
 
   messages.unshift({ user, tag, text: cleanText, time });
   messages = messages.slice(0, 8);
@@ -74,7 +74,7 @@ const esc = (s) => String(s)
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&#39;');
 
-function wrapText(text, maxUnits = 74) {
+function wrapText(text, maxUnits = 86) {
   const words = text.split(' ');
   const lines = [];
   let current = '';
@@ -96,11 +96,11 @@ function wrapText(text, maxUnits = 74) {
 }
 
 const tagStyles = {
-  HOST: { bg: '#3B1234', border: '#F472B6', text: '#FBCFE8', ring: '#F472B6', label: 'HOST' },
-  CHAT: { bg: '#0C2D48', border: '#38BDF8', text: '#BAE6FD', ring: '#38BDF8', label: 'CHAT' },
-  WAVE: { bg: '#083344', border: '#06B6D4', text: '#A5F3FC', ring: '#06B6D4', label: 'WAVE' },
-  IDEA: { bg: '#2E1065', border: '#A78BFA', text: '#DDD6FE', ring: '#A78BFA', label: 'IDEA' },
-  VIBE: { bg: '#4A044E', border: '#E879F9', text: '#F5D0FE', ring: '#E879F9', label: 'VIBE' }
+  HOST: { bg: '#E63946', border: '#E63946', text: '#FFFFFF', accent: '#E63946', label: 'HOST' },
+  CHAT: { bg: '#21262D', border: '#30363D', text: '#E6EDF3', accent: '#6E7681', label: 'MSG' },
+  WAVE: { bg: '#16202A', border: '#388BFD', text: '#79C0FF', accent: '#388BFD', label: 'HI' },
+  IDEA: { bg: '#262012', border: '#9E6A03', text: '#E3B341', accent: '#D29922', label: 'IDEA' },
+  VIBE: { bg: '#271722', border: '#BF4B8A', text: '#F778BA', accent: '#DB61A2', label: 'VIBE' }
 };
 
 async function fetchAvatarDataUri(username) {
@@ -119,86 +119,102 @@ async function fetchAvatarDataUri(username) {
   const avatars = await Promise.all(messages.map((m) => fetchAvatarDataUri(m.user)));
 
   const width = 860;
-  const headerH = 60;
-  const gap = 14;
-  let cursorY = headerH + 18;
+  const headerH = 54;
+  const gap = 16;
+  let cursorY = headerH + 20;
 
   const clipDefs = [];
   const cardsSvg = [];
 
   messages.forEach((msg, idx) => {
     const style = tagStyles[msg.tag] || tagStyles.CHAT;
-    const lines = wrapText(msg.text, 74);
-    const cardH = Math.max(76, 44 + lines.length * 21 + 14);
+    const lines = wrapText(msg.text, 86);
+    const cardH = Math.max(70, 48 + lines.length * 21 + 8);
     const y = cursorY;
 
-    const avatarCx = 46;
-    const avatarCy = y + 32;
-    const avatarR = 22;
+    const avX = 22;
+    const avY = y + 4;
+    const avSize = 44;
 
-    clipDefs.push(`<clipPath id="av-${idx}"><circle cx="${avatarCx}" cy="${avatarCy}" r="${avatarR}"/></clipPath>`);
+    clipDefs.push(`<clipPath id="av-${idx}"><rect x="${avX}" y="${avY}" width="${avSize}" height="${avSize}" rx="4"/></clipPath>`);
 
     const initials = esc((msg.user || 'U').slice(0, 2).toUpperCase());
     const avatarEl = avatars[idx]
-      ? `<image href="${avatars[idx]}" x="${avatarCx - avatarR}" y="${avatarCy - avatarR}" width="${avatarR * 2}" height="${avatarR * 2}" clip-path="url(#av-${idx})" preserveAspectRatio="xMidYMid slice"/>`
-      : `<circle cx="${avatarCx}" cy="${avatarCy}" r="${avatarR}" fill="#1E293B"/><text x="${avatarCx}" y="${avatarCy + 5}" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700" class="f-ui">${initials}</text>`;
+      ? `<image href="${avatars[idx]}" x="${avX}" y="${avY}" width="${avSize}" height="${avSize}" clip-path="url(#av-${idx})" preserveAspectRatio="xMidYMid slice"/>`
+      : `<rect x="${avX}" y="${avY}" width="${avSize}" height="${avSize}" rx="4" fill="#21262D"/><text x="${avX + avSize / 2}" y="${avY + 27}" text-anchor="middle" fill="#F0F6FC" font-size="13" font-weight="700" class="f-mono">${initials}</text>`;
+
+    // Single-path manga speech bubble with left pointer tail
+    const bubblePath = `M 90 ${y} H 832 Q 836 ${y} 836 ${y + 4} V ${y + cardH - 4} Q 836 ${y + cardH} 832 ${y + cardH} H 90 Q 86 ${y + cardH} 86 ${y + cardH - 4} V ${y + 32} L 75 ${y + 25} L 86 ${y + 18} V ${y + 4} Q 86 ${y} 90 ${y} Z`;
 
     const userDisplay = `@${msg.user}`;
-    const pillX = 104 + Math.min(userDisplay.length * 8.6 + 14, 240);
-    const pillW = style.label.length * 7.6 + 22;
+    const tagX = 104 + Math.min(userDisplay.length * 8.4 + 12, 230);
+    const tagW = style.label.length * 7.5 + 16;
+    const entryNum = `#${String(messages.length - idx).padStart(2, '0')}`;
 
     const textLinesSvg = lines
-      .map((line, li) => `<text x="104" y="${y + 52 + li * 21}" fill="#E2E8F0" font-size="14" class="f-ui">${esc(line)}</text>`)
+      .map((line, li) => `<text x="104" y="${y + 49 + li * 21}" fill="#C9D1D9" font-size="14" class="f-ui">${esc(line)}</text>`)
       .join('\n      ');
 
     cardsSvg.push(`
     <g>
-      <circle cx="${avatarCx}" cy="${avatarCy}" r="${avatarR + 2.5}" fill="none" stroke="${style.ring}" stroke-width="2" stroke-opacity="0.85"/>
+      <!-- Manga Framed Avatar -->
+      <rect x="${avX + 3}" y="${avY + 3}" width="${avSize}" height="${avSize}" rx="4" fill="#010409"/>
       ${avatarEl}
-      <rect x="84" y="${y}" width="752" height="${cardH}" rx="16" fill="#111A36" stroke="${style.border}" stroke-opacity="0.32" stroke-width="1.2"/>
-      <rect x="84" y="${y + 12}" width="3.5" height="${cardH - 24}" rx="2" fill="${style.ring}"/>
-      <text x="104" y="${y + 26}" fill="${style.ring}" font-size="14" font-weight="700" class="f-mono">${esc(userDisplay)}</text>
-      <rect x="${pillX}" y="${y + 11}" width="${pillW}" height="20" rx="10" fill="${style.bg}" stroke="${style.border}" stroke-opacity="0.7" stroke-width="1"/>
-      <text x="${pillX + pillW / 2}" y="${y + 24.5}" text-anchor="middle" fill="${style.text}" font-size="10.5" font-weight="700" class="f-mono">${style.label}</text>
-      <text x="818" y="${y + 25}" text-anchor="end" fill="#64748B" font-size="11.5" class="f-mono">${esc(msg.time)}</text>
+      <rect x="${avX}" y="${avY}" width="${avSize}" height="${avSize}" rx="4" fill="none" stroke="${style.accent}" stroke-opacity="0.75" stroke-width="1.3"/>
+
+      <!-- Speech Bubble Hard Shadow & Panel -->
+      <path d="${bubblePath}" transform="translate(4, 4)" fill="#010409"/>
+      <path d="${bubblePath}" fill="#161B22" stroke="#30363D" stroke-width="1.3"/>
+
+      <!-- Sender & Flat Ink Stamp Tag -->
+      <text x="104" y="${y + 25}" fill="#F0F6FC" font-size="13.5" font-weight="700" class="f-mono">${esc(userDisplay)}</text>
+      <rect x="${tagX}" y="${y + 12}" width="${tagW}" height="17" rx="2" fill="${style.bg}" stroke="${style.border}" stroke-width="1"/>
+      <text x="${tagX + tagW / 2}" y="${y + 23.5}" text-anchor="middle" fill="${style.text}" font-size="9.5" font-weight="700" letter-spacing="0.8" class="f-mono">${style.label}</text>
+
+      <!-- Index & Timestamp -->
+      <text x="818" y="${y + 24}" text-anchor="end" fill="#6E7681" font-size="11" class="f-mono">${entryNum} · ${esc(msg.time)}</text>
+
+      <!-- Message Body -->
       ${textLinesSvg}
     </g>`);
 
     cursorY += cardH + gap;
   });
 
-  const totalH = cursorY + 12;
+  const totalH = cursorY + 10;
+  const countLabel = `${String(messages.length).padStart(2, '0')} ${messages.length === 1 ? 'POST' : 'POSTS'}`;
 
   const svg = `<svg width="${width}" height="${totalH}" viewBox="0 0 ${width} ${totalH}" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="boardBg" x1="0" y1="0" x2="${width}" y2="${totalH}" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#090D1E"/>
-      <stop offset="55%" stop-color="#0D142B"/>
-      <stop offset="100%" stop-color="#13102B"/>
-    </linearGradient>
-    <linearGradient id="frameGrad" x1="0" y1="0" x2="${width}" y2="${totalH}" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.75"/>
-      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#F472B6" stop-opacity="0.75"/>
-    </linearGradient>
+    <pattern id="mangaDots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#30363D" opacity="0.6"/>
+    </pattern>
     ${clipDefs.join('\n    ')}
     <style>
-      .f-ui { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .f-ui { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
       .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-      .live-dot { animation: pulse 1.8s ease-in-out infinite; }
     </style>
   </defs>
-  <rect x="1.5" y="1.5" width="${width - 3}" height="${totalH - 3}" rx="20" fill="url(#boardBg)" stroke="url(#frameGrad)" stroke-width="1.8"/>
-  <path d="M1.5 21.5C1.5 10.45 10.45 1.5 21.5 1.5H${width - 21.5}C${width - 10.45} 1.5 ${width - 1.5} 10.45 ${width - 1.5} 21.5V${headerH}H1.5V21.5Z" fill="#0B1126"/>
-  <line x1="1.5" y1="${headerH}" x2="${width - 1.5}" y2="${headerH}" stroke="#1E293B" stroke-width="1.2"/>
-  <circle cx="26" cy="30" r="5.5" fill="#F43F5E"/>
-  <circle cx="45" cy="30" r="5.5" fill="#F59E0B"/>
-  <circle cx="64" cy="30" r="5.5" fill="#22C55E"/>
-  <text x="90" y="35" fill="#F8FAFC" font-size="13.5" font-weight="700" class="f-mono">MIDNIGHT LOUNGE // LIVE FEED</text>
-  <rect x="708" y="17" width="128" height="26" rx="13" fill="#0F172A" stroke="#F472B6" stroke-opacity="0.5"/>
-  <circle cx="725" cy="30" r="4" fill="#F472B6" class="live-dot"/>
-  <text x="737" y="34" fill="#FBCFE8" font-size="11" font-weight="700" class="f-mono">${messages.length} LIVE SIGNALS</text>
+
+  <!-- Outer Manga Panel Frame -->
+  <rect x="2" y="2" width="${width - 4}" height="${totalH - 4}" rx="4" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+
+  <!-- Halftone Header Strip -->
+  <rect x="3" y="3" width="${width - 6}" height="${headerH - 3}" fill="url(#mangaDots)"/>
+  <line x1="2" y1="${headerH}" x2="${width - 2}" y2="${headerH}" stroke="#30363D" stroke-width="1.5"/>
+
+  <!-- Japanese Hanko Seal & Title -->
+  <rect x="20" y="15" width="24" height="24" rx="2" fill="#E63946"/>
+  <text x="32" y="31.5" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" class="f-ui">伝</text>
+  <text x="54" y="32" fill="#F0F6FC" font-size="13" font-weight="700" letter-spacing="2" class="f-mono">GUESTBOOK</text>
+  <text x="158" y="32" fill="#6E7681" font-size="12" class="f-mono">/ 伝言板</text>
+
+  <!-- Post Count -->
+  <rect x="752" y="18" width="84" height="20" rx="2" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="794" y="31.5" text-anchor="middle" fill="#8B949E" font-size="10.5" font-weight="700" letter-spacing="1" class="f-mono">${countLabel}</text>
+
+  <!-- Corner Crop Marks -->
+  <path d="M 2 14 V 2 H 14 M ${width - 14} 2 H ${width - 2} V 14 M 2 ${totalH - 14} V ${totalH - 2} H 14 M ${width - 14} ${totalH - 2} H ${width - 2} V ${totalH - 14}" stroke="#8B949E" stroke-width="1.5" fill="none"/>
   ${cardsSvg.join('\n')}
 </svg>`;
 
@@ -209,7 +225,7 @@ async function fetchAvatarDataUri(username) {
   const repo = process.env.GITHUB_REPOSITORY || 'ishara-madu/ishara-madu';
   const branch = process.env.GITHUB_REF_NAME || 'main';
   const boardRegex = /<!-- BOARD:START -->[\s\S]*?<!-- BOARD:END -->/;
-  const newBoardBlock = `<!-- BOARD:START -->\n<div align="center">\n  <img src="https://raw.githubusercontent.com/${repo}/${branch}/assets/live-board.svg?v=${ver}" width="100%" alt="Midnight Lounge Live Message Board" />\n</div>\n<!-- BOARD:END -->`;
+  const newBoardBlock = `<!-- BOARD:START -->\n<div align="center">\n  <img src="https://raw.githubusercontent.com/${repo}/${branch}/assets/live-board.svg?v=${ver}" width="100%" alt="Guestbook Live Message Board" />\n</div>\n<!-- BOARD:END -->`;
 
   if (boardRegex.test(readme)) {
     readme = readme.replace(boardRegex, newBoardBlock);
@@ -228,5 +244,5 @@ async function fetchAvatarDataUri(username) {
     fs.appendFileSync(process.env.GITHUB_OUTPUT, 'updated=true\n');
     fs.appendFileSync(process.env.GITHUB_OUTPUT, `is_issue=${isIssuePosted}\n`);
   }
-  console.log('Successfully rendered assets/live-board.svg');
+  console.log('Successfully rendered Manga Guestbook assets/live-board.svg');
 })();
