@@ -33,7 +33,7 @@
     <td width="195" align="center" valign="middle">
       <img src="./assets/anime-host.png" width="175" alt="Ishara Madu" />
       <br/>
-      <sub><b>「 Jimmi 」</b></sub>
+      <sub><b>「 獅子堂 イサラ 」</b></sub>
       <br/>
       <sub><code>🎧 @ishara-madu</code></sub>
     </td>
