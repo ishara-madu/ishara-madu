@@ -1,10 +1,11 @@
-<svg width="860" height="270" viewBox="0 0 860 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="860" height="363" viewBox="0 0 860 363" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="mangaDots" width="7" height="7" patternUnits="userSpaceOnUse">
       <circle cx="1.5" cy="1.5" r="0.9" fill="#30363D" opacity="0.6"/>
     </pattern>
     <clipPath id="av-0"><rect x="22" y="78" width="44" height="44" rx="4"/></clipPath>
     <clipPath id="av-1"><rect x="22" y="171" width="44" height="44" rx="4"/></clipPath>
+    <clipPath id="av-2"><rect x="22" y="264" width="44" height="44" rx="4"/></clipPath>
     <style>
       .f-ui { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
       .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
@@ -12,7 +13,7 @@
   </defs>
 
   <!-- Outer Manga Panel Frame -->
-  <rect x="2" y="2" width="856" height="266" rx="4" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="2" y="2" width="856" height="359" rx="4" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
 
   <!-- Halftone Header Strip -->
   <rect x="3" y="3" width="854" height="51" fill="url(#mangaDots)"/>
@@ -26,16 +27,16 @@
 
   <!-- Post Count -->
   <rect x="752" y="18" width="84" height="20" rx="2" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="794" y="31.5" text-anchor="middle" fill="#8B949E" font-size="10.5" font-weight="700" letter-spacing="1" class="f-mono">02 POSTS</text>
+  <text x="794" y="31.5" text-anchor="middle" fill="#8B949E" font-size="10.5" font-weight="700" letter-spacing="1" class="f-mono">03 POSTS</text>
 
   <!-- Corner Crop Marks -->
-  <path d="M 2 14 V 2 H 14 M 846 2 H 858 V 14 M 2 256 V 268 H 14 M 846 268 H 858 V 256" stroke="#8B949E" stroke-width="1.5" fill="none"/>
+  <path d="M 2 14 V 2 H 14 M 846 2 H 858 V 14 M 2 349 V 361 H 14 M 846 361 H 858 V 349" stroke="#8B949E" stroke-width="1.5" fill="none"/>
   
     <g>
       <!-- Manga Framed Avatar -->
       <rect x="25" y="81" width="44" height="44" rx="4" fill="#010409"/>
       <image href="data:image/jpeg;base64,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" x="22" y="78" width="44" height="44" clip-path="url(#av-0)" preserveAspectRatio="xMidYMid slice"/>
-      <rect x="22" y="78" width="44" height="44" rx="4" fill="none" stroke="#DB61A2" stroke-opacity="0.75" stroke-width="1.3"/>
+      <rect x="22" y="78" width="44" height="44" rx="4" fill="none" stroke="#D29922" stroke-opacity="0.75" stroke-width="1.3"/>
 
       <!-- Speech Bubble Hard Shadow & Panel -->
       <path d="M 90 74 H 832 Q 836 74 836 78 V 147 Q 836 151 832 151 H 90 Q 86 151 86 147 V 106 L 75 99 L 86 92 V 78 Q 86 74 90 74 Z" transform="translate(4, 4)" fill="#010409"/>
@@ -43,21 +44,21 @@
 
       <!-- Sender & Flat Ink Stamp Tag -->
       <text x="104" y="99" fill="#F0F6FC" font-size="13.5" font-weight="700" class="f-mono">@ishara-madu</text>
-      <rect x="216.8" y="86" width="46" height="17" rx="2" fill="#271722" stroke="#BF4B8A" stroke-width="1"/>
-      <text x="239.8" y="97.5" text-anchor="middle" fill="#F778BA" font-size="9.5" font-weight="700" letter-spacing="0.8" class="f-mono">VIBE</text>
+      <rect x="216.8" y="86" width="46" height="17" rx="2" fill="#262012" stroke="#9E6A03" stroke-width="1"/>
+      <text x="239.8" y="97.5" text-anchor="middle" fill="#E3B341" font-size="9.5" font-weight="700" letter-spacing="0.8" class="f-mono">IDEA</text>
 
       <!-- Index & Timestamp -->
-      <text x="818" y="98" text-anchor="end" fill="#6E7681" font-size="11" class="f-mono">#02 · DEC 04 · 03:29 UTC</text>
+      <text x="818" y="98" text-anchor="end" fill="#6E7681" font-size="11" class="f-mono">#03 · DEC 04 · 03:37 UTC</text>
 
       <!-- Message Body -->
-      <text x="104" y="123" fill="#C9D1D9" font-size="14" class="f-ui">hi</text>
+      <text x="104" y="123" fill="#C9D1D9" font-size="14" class="f-ui">ටෙස්​ට්</text>
     </g>
 
     <g>
       <!-- Manga Framed Avatar -->
       <rect x="25" y="174" width="44" height="44" rx="4" fill="#010409"/>
       <image href="data:image/jpeg;base64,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" x="22" y="171" width="44" height="44" clip-path="url(#av-1)" preserveAspectRatio="xMidYMid slice"/>
-      <rect x="22" y="171" width="44" height="44" rx="4" fill="none" stroke="#E63946" stroke-opacity="0.75" stroke-width="1.3"/>
+      <rect x="22" y="171" width="44" height="44" rx="4" fill="none" stroke="#DB61A2" stroke-opacity="0.75" stroke-width="1.3"/>
 
       <!-- Speech Bubble Hard Shadow & Panel -->
       <path d="M 90 167 H 832 Q 836 167 836 171 V 240 Q 836 244 832 244 H 90 Q 86 244 86 240 V 199 L 75 192 L 86 185 V 171 Q 86 167 90 167 Z" transform="translate(4, 4)" fill="#010409"/>
@@ -65,13 +66,35 @@
 
       <!-- Sender & Flat Ink Stamp Tag -->
       <text x="104" y="192" fill="#F0F6FC" font-size="13.5" font-weight="700" class="f-mono">@ishara-madu</text>
-      <rect x="216.8" y="179" width="46" height="17" rx="2" fill="#E63946" stroke="#E63946" stroke-width="1"/>
-      <text x="239.8" y="190.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" letter-spacing="0.8" class="f-mono">HOST</text>
+      <rect x="216.8" y="179" width="46" height="17" rx="2" fill="#271722" stroke="#BF4B8A" stroke-width="1"/>
+      <text x="239.8" y="190.5" text-anchor="middle" fill="#F778BA" font-size="9.5" font-weight="700" letter-spacing="0.8" class="f-mono">VIBE</text>
 
       <!-- Index & Timestamp -->
-      <text x="818" y="191" text-anchor="end" fill="#6E7681" font-size="11" class="f-mono">#01 · PINNED</text>
+      <text x="818" y="191" text-anchor="end" fill="#6E7681" font-size="11" class="f-mono">#02 · DEC 04 · 03:29 UTC</text>
 
       <!-- Message Body -->
-      <text x="104" y="216" fill="#C9D1D9" font-size="14" class="f-ui">Lounge doors are open! Click any button above to leave your mark on the board.</text>
+      <text x="104" y="216" fill="#C9D1D9" font-size="14" class="f-ui">hi</text>
+    </g>
+
+    <g>
+      <!-- Manga Framed Avatar -->
+      <rect x="25" y="267" width="44" height="44" rx="4" fill="#010409"/>
+      <image href="data:image/jpeg;base64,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" x="22" y="264" width="44" height="44" clip-path="url(#av-2)" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="22" y="264" width="44" height="44" rx="4" fill="none" stroke="#E63946" stroke-opacity="0.75" stroke-width="1.3"/>
+
+      <!-- Speech Bubble Hard Shadow & Panel -->
+      <path d="M 90 260 H 832 Q 836 260 836 264 V 333 Q 836 337 832 337 H 90 Q 86 337 86 333 V 292 L 75 285 L 86 278 V 264 Q 86 260 90 260 Z" transform="translate(4, 4)" fill="#010409"/>
+      <path d="M 90 260 H 832 Q 836 260 836 264 V 333 Q 836 337 832 337 H 90 Q 86 337 86 333 V 292 L 75 285 L 86 278 V 264 Q 86 260 90 260 Z" fill="#161B22" stroke="#30363D" stroke-width="1.3"/>
+
+      <!-- Sender & Flat Ink Stamp Tag -->
+      <text x="104" y="285" fill="#F0F6FC" font-size="13.5" font-weight="700" class="f-mono">@ishara-madu</text>
+      <rect x="216.8" y="272" width="46" height="17" rx="2" fill="#E63946" stroke="#E63946" stroke-width="1"/>
+      <text x="239.8" y="283.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" letter-spacing="0.8" class="f-mono">HOST</text>
+
+      <!-- Index & Timestamp -->
+      <text x="818" y="284" text-anchor="end" fill="#6E7681" font-size="11" class="f-mono">#01 · PINNED</text>
+
+      <!-- Message Body -->
+      <text x="104" y="309" fill="#C9D1D9" font-size="14" class="f-ui">Lounge doors are open! Click any button above to leave your mark on the board.</text>
     </g>
 </svg>
