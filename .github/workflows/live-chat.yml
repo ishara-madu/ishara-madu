@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "midnight-lounge-bot"
           git config user.email "actions@github.com"
-          git add README.md assets/live-board.svg data/messages.json
+          git add -A README.md assets data/messages.json
           if [ -n "$(git status --porcelain)" ]; then
             if [ "$IS_ISSUE" = "true" ]; then
               git commit -m "🌸 New message from @${ISSUE_USER}"
