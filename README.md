@@ -31,19 +31,19 @@
 <table>
   <tr>
     <td width="195" align="center" valign="middle">
-      <img src="./assets/anime-host.png" width="175" alt="Ishara Anime Host" />
+      <img src="./assets/anime-host.png" width="175" alt="Ishara Madu" />
       <br/>
       <sub><b>「 ISHARA MADU 」</b></sub>
       <br/>
-      <sub><code>⚡ LV.99 HOST</code></sub>
+      <sub><code>🎧 @ishara-madu</code></sub>
     </td>
     <td valign="middle">
-      <h3>🌸 「 ようこそ — Welcome, Traveler! 」</h3>
+      <h3>🏮 「 ようこそ — Midnight Lounge 」</h3>
       <p>
-        <i>"Late night code, glowing screens, and drifting sakura petals... You just walked into my live GitHub message lounge."</i>
+        Late-night coding space &amp; public guestbook. Drop a note, share a project idea, or recommend a good anime or track.
       </p>
       <p>
-        No boring bio here — pick a channel below to talk to me! Your <b>GitHub avatar &amp; message</b> will automatically appear live on the guild board below in ~15 seconds.
+        Pick a button below and submit — your <b>GitHub avatar &amp; message</b> will show up live on the board underneath in ~15 seconds.
       </p>
       <br/>
       <a href="https://github.com/ishara-madu/ishara-madu/issues/new?title=%5BCHAT%5D+&body=%3C!--%20Write%20your%20message%20below%20(max%20180%20chars)%20and%20click%20Submit%20new%20issue%20--%3E%0A">
@@ -53,10 +53,10 @@
         <img src="https://img.shields.io/badge/%F0%9F%8C%B8%20SAY%20KONNICHIWA-06B6D4?style=for-the-badge" alt="Say Konnichiwa" />
       </a>
       <a href="https://github.com/ishara-madu/ishara-madu/issues/new?title=%5BIDEA%5D+&body=%3C!--%20Drop%20a%20cool%20project%20or%20app%20idea%20below%20and%20click%20Submit%20new%20issue%20--%3E%0A">
-        <img src="https://img.shields.io/badge/%E2%9C%A8%20DROP%20AN%20IDEA-8B5CF6?style=for-the-badge" alt="Drop an Idea" />
+        <img src="https://img.shields.io/badge/%F0%9F%93%9D%20DROP%20AN%20IDEA-8B5CF6?style=for-the-badge" alt="Drop an Idea" />
       </a>
       <a href="https://github.com/ishara-madu/ishara-madu/issues/new?title=%5BVIBE%5D+&body=%3C!--%20Leave%20an%20anime%20rec%2C%20quote%2C%20or%20random%20vibe%20below%20and%20click%20Submit%20new%20issue%20--%3E%0A">
-        <img src="https://img.shields.io/badge/%E2%9A%A1%20ANIME%20%2F%20VIBE-EC4899?style=for-the-badge" alt="Anime or Vibe" />
+        <img src="https://img.shields.io/badge/%F0%9F%8E%A7%20ANIME%20%2F%20VIBE-EC4899?style=for-the-badge" alt="Anime or Vibe" />
       </a>
     </td>
   </tr>
