@@ -218,15 +218,19 @@ async function fetchAvatarDataUri(username) {
   ${cardsSvg.join('\n')}
 </svg>`;
 
-  fs.writeFileSync('assets/live-board.svg', svg, 'utf8');
+  const ver = Date.now();
+  for (const file of fs.readdirSync('assets')) {
+    if (/^live-board.*\.svg$/.test(file)) {
+      fs.unlinkSync(`assets/${file}`);
+    }
+  }
+  const boardFile = `assets/live-board-${ver}.svg`;
+  fs.writeFileSync(boardFile, svg, 'utf8');
 
   let readme = fs.readFileSync('README.md', 'utf8');
-  const ver = Date.now();
-  const repo = process.env.GITHUB_REPOSITORY || 'ishara-madu/ishara-madu';
-  const branch = process.env.GITHUB_REF_NAME || 'main';
   const boardRegex = /<!-- BOARD:START -->[\s\S]*?<!-- BOARD:END -->/;
-  const newBoardBlock = `<!-- BOARD:START -->\n<div align="center">\n  <img src="https://raw.githubusercontent.com/${repo}/${branch}/assets/live-board.svg?v=${ver}" width="100%" alt="Guestbook Live Message Board" />\n</div>\n<!-- BOARD:END -->`;
-
+  const newBoardBlock = `<!-- BOARD:START -->\n<div align="center">\n  <img src="./${boardFile}" width="100%" alt="Guestbook Live Message Board" />\n</div>\n<!-- BOARD:END -->`;
+  
   if (boardRegex.test(readme)) {
     readme = readme.replace(boardRegex, newBoardBlock);
   }
