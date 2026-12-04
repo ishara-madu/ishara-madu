@@ -69,7 +69,7 @@
 <!-- ============================================================ -->
 <!-- BOARD:START -->
 <div align="center">
-  <img src="./assets/live-board-1796355515261.svg" width="100%" alt="Guestbook Live Message Board" />
+  <img src="./assets/live-board-1796357149404.svg" width="100%" alt="Guestbook Live Message Board" />
 </div>
 <!-- BOARD:END -->
 
