@@ -1,0 +1,148 @@
+name: Live Signal Message Board
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: live-chat-update
+  cancel-in-progress: false
+
+jobs:
+  update-message-board:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Process incoming message
+        id: process
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          ISSUE_CREATED_AT: ${{ github.event.issue.created_at }}
+        run: |
+          node << 'EOF'
+          const fs = require('fs');
+
+          const title = (process.env.ISSUE_TITLE || '').trim();
+          const rawBody = process.env.ISSUE_BODY || '';
+          const user = (process.env.ISSUE_USER || 'visitor').replace(/[^a-zA-Z0-9-]/g, '');
+          const createdAt = process.env.ISSUE_CREATED_AT || new Date().toISOString();
+
+          // Accept only tagged message-board issues
+          const match = title.match(/^\[(CHAT|HI|IDEA|VIBE|MSG)\]\s*(.*)$/i);
+          if (!match) {
+            console.log('Not a message board issue. Skipping.');
+            process.exit(0);
+          }
+
+          const tag = match[1].toUpperCase();
+          const titleRest = (match[2] || '').trim();
+          const cleanBody = rawBody.replace(/<!--[\s\S]*?-->/g, '').trim();
+
+          let rawMsg = cleanBody || titleRest;
+          if (!rawMsg && tag === 'HI') {
+            rawMsg = 'Just stopped by to say hello! 👋';
+          }
+          if (!rawMsg) {
+            console.log('Empty message. Skipping.');
+            process.exit(0);
+          }
+
+          const badgeMap = {
+            CHAT: '💬 CHAT',
+            MSG: '💬 CHAT',
+            HI: '👋 WAVE',
+            IDEA: '💡 IDEA',
+            VIBE: '🔥 VIBE'
+          };
+          const badge = badgeMap[tag] || '💬 CHAT';
+
+          // Sanitize to prevent HTML/Markdown injection
+          const safeMsg = rawMsg
+            .replace(/\r?\n+/g, ' ')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/\|/g, '&#124;')
+            .trim()
+            .slice(0, 180);
+
+          // Format UTC timestamp
+          const d = new Date(createdAt);
+          const pad = (n) => String(n).padStart(2, '0');
+          const timestamp = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`;
+
+          const newRow = `    <tr><td><a href="https://github.com/${user}"><img src="https://github.com/${user}.png?size=40" width="24" height="24" align="absmiddle" /> <b>@${user}</b></a></td><td><code>${badge}</code></td><td>${safeMsg}</td><td align="right"><sub>${timestamp}</sub></td></tr>`;
+
+          let readme = fs.readFileSync('README.md', 'utf8');
+
+          const startMarker = '<!-- MESSAGES:START -->';
+          const endMarker = '<!-- MESSAGES:END -->';
+          const startIdx = readme.indexOf(startMarker);
+          const endIdx = readme.indexOf(endMarker);
+
+          if (startIdx === -1 || endIdx === -1) {
+            throw new Error('Message markers not found in README.md');
+          }
+
+          const existingBlock = readme.slice(startIdx + startMarker.length, endIdx);
+          const existingRows = existingBlock.match(/<tr>[\s\S]*?<\/tr>/g) || [];
+
+          // Prepend newest message & keep latest 12
+          const updatedRows = [newRow, ...existingRows.map(r => `    ${r.trim()}`)].slice(0, 12);
+
+          readme =
+            readme.slice(0, startIdx + startMarker.length) +
+            '\n' +
+            updatedRows.join('\n') +
+            '\n' +
+            readme.slice(endIdx);
+
+          // Increment total signal counter badge
+          readme = readme.replace(
+            /(SIGNALS%20LOGGED-)(\d+)(-06B6D4)/,
+            (_, prefix, num, suffix) => `${prefix}${Number(num) + 1}${suffix}`
+          );
+
+          fs.writeFileSync('README.md', readme, 'utf8');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'posted=true\n');
+          console.log(`Logged message from @${user}`);
+          EOF
+
+      - name: Commit updated README
+        if: steps.process.outputs.posted == 'true'
+        env:
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "signal-terminal-bot"
+          git config user.email "actions@github.com"
+          git add README.md
+          git commit -m "📡 New signal from @${ISSUE_USER}"
+          git push
+
+      - name: Reply and close issue
+        if: steps.process.outputs.posted == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `📡 **Signal received, @${context.payload.issue.user.login}!**\n\nYour message is now live on **[ishara-madu's Profile Terminal](https://github.com/ishara-madu)**.\nRefresh the profile page in a few seconds to see it! ⚡`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'completed'
+            });
