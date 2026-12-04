@@ -69,7 +69,7 @@
 <!-- ============================================================ -->
 <!-- BOARD:START -->
 <div align="center">
-  <img src="https://raw.githubusercontent.com/ishara-madu/ishara-madu/main/assets/live-board.svg?v=1796354980647" width="100%" alt="Guestbook Live Message Board" />
+  <img src="./assets/live-board-1796355392113.svg" width="100%" alt="Guestbook Live Message Board" />
 </div>
 <!-- BOARD:END -->
 
