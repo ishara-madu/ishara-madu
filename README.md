@@ -91,6 +91,16 @@
   <sub>🌸 <i>"Stay curious, keep building."</i> — Hosted by <a href="https://github.com/ishara-madu"><b>@ishara-madu</b></a></sub>
 </div>
 
+<br/>
+
+<div align="center">
+  <a href="YOUR_BUY_ME_A_BEER_LINK" target="_blank">
+    <img src="./assets/buy-me-beer.png" height="42" alt="Buy Me a Beer" />
+  </a>
+  <br/><br/>
+  <sub>🌸 <i>"Stay curious, keep building."</i> — Hosted by <a href="https://github.com/ishara-madu"><b>@ishara-madu</b></a></sub>
+</div>
+
 <!-- ============================================================ -->
 <!-- 🌊 SAKURA TWILIGHT FOOTER WAVE                               -->
 <!-- ============================================================ -->
